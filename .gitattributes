@@ -1,2 +1,3 @@
 * text=auto eol=lf
 sistem.patch -text
+*.gif binary

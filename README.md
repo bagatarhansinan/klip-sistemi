@@ -1,48 +1,103 @@
+<div align="center">
+
 # Klip Sistemi
 
-Uzun yayınlardan dikey, animasyonlu, altyazılı klip çıkaran ve onayınla sosyal medyada planlayan sistem. Kurulumu da günlük işi de Claude yapar.
+**Yayın linkini Claude'a at. Klipleri çıkarsın, düzenlesin, sen onaylayınca paylaşımı planlasın.**
 
-**Link at → klipler çıksın → taslağı gör → "planla" de.**
+<img src="gorseller/once-sonra.gif" width="640" alt="Solda ham görüntü, sağda aynı görüntüden çıkan klip: eğik etiketli başlık, animasyonlu sahneler, altyazı ve kapanış sorusu">
+
+</div>
+
+Uzun bir yayından 70–90 saniyelik dikey klipler çıkarır. Başlığı, animasyonları, altyazıyı ve kapanış ekranını kendisi ekler; küfrü bipler, başlık ve açıklamayı yazar.
+
+## Claude'un içinde çalışır
+
+Yeni bir program öğrenmene gerek yok. Claude Code'a normal cümlelerle yazarsın, kurulumu da günlük işi de o yapar.
+
+<div align="center">
+<img src="gorseller/claude-akisi.gif" width="640" alt="Temsili sohbet: kullanıcı link atıyor, Claude klipleri hazırlayıp taslağı gösteriyor, kullanıcı planla yazınca paylaşım planlanıyor">
+</div>
+
+| Nerede | Çalışır mı |
+|---|---|
+| Claude masaüstü uygulaması, Code sekmesi | Evet, burada geliştirildi |
+| Terminalde veya kod editöründe Claude Code | Evet, aynı komutları kullanır |
+| claude.ai sohbeti ve telefon | Hayır, videolar senin bilgisayarında işlenir |
 
 ## Kurulum
 
-Claude Code'u aç (masaüstü uygulamasında Code sekmesi ya da terminal) ve şunu yaz:
+Claude Code'u aç ve şunu yapıştır:
 
-> https://github.com/bagatarhansinan/klip-sistemi reposunu indir, SKILL.md ve KURULUM.md dosyalarını oku, sistemi kur ve çalıştır.
+```text
+https://github.com/bagatarhansinan/klip-sistemi reposunu indir, SKILL.md ve KURULUM.md dosyalarını oku, sistemi kur ve çalıştır.
+```
 
-Gerekenler:
+Claude eksik olanı söyler, büyük indirmeden önce sorar, bitince bir deneme klibi çıkarır.
 
-- Docker Desktop ve Git
+**Gerekenler**
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) ve [Git](https://git-scm.com)
 - En az 40 GB boş disk
-- Kendi Gemini ya da Claude API anahtarın
-- Paylaşım için kendi Metricool hesabın
+- Gemini (ücretsiz kotası var) ya da Claude API (kullandıkça ücretli) anahtarı
+- Paylaşım için bir [Metricool](https://metricool.com) hesabı; ücretsiz planı yeter
 
-NVIDIA ekran kartı varsa çok daha hızlı çalışır. Windows ve NVIDIA kartla geliştirildi; Mac ve Linux'ta denenmedi.
+NVIDIA ekran kartı şart değil ama işi çok hızlandırır.
 
-## Ne yapar
+## Nasıl kullanılır
 
-- Videonun en iyi anlarını bulur, 70–90 saniyelik dikey kliplere çevirir.
-- Anlatılanı gösteren sarı animasyon sahneleri, küçük altyazı ve eğik etiketli başlık ekler.
-- Küfürleri bipler, yazısını yıldızlar, yanlış duyulan altyazıları düzeltir.
-- Klibi izleyiciye soru soran bir kapanış ekranıyla bitirir.
-- Konuşur gibi, kısa bir başlık ve açıklama yazar.
-- Sen onaylayınca Metricool'da planlar. Onaysız hiçbir şey yayınlamaz.
+| Şunu yaz | Claude ne yapar |
+|---|---|
+| "Şu yayından klip çıkar: *link*" | Yayını indirir, en iyi anları bulur, klipleri çizer |
+| "En temizini paylaşıma hazırla" | Küfür, siyaset ve yanlış altyazıya bakar, birini önerip hazırlar |
+| "Başlığı kısalt", "kapanış düz renk olsun" | Düzeltir, eskiyi ve yeniyi yan yana gösterir |
+| "Planla" | Metricool'da gününe ve saatine koyar |
+| "Sonuçlara bak" | İzlenmeleri okur, sıradaki konuyu önerir |
+
+**Onaysız hiçbir şey yayınlanmaz.** Her paylaşımdan önce videoyu, metni, kanalı ve saati görürsün.
+
+## Klipte neler oluyor
+
+1. **Konuşma yazıya dökülür**, en ilgi çekici anlar seçilir.
+2. **Duraklamalar kesilir**, görüntü konuşanı takip eden dikey kareye çevrilir.
+3. **Animasyonlar çizilir:** adımlar, karşılaştırmalar, sayılar, haritalar. Yalnızca söylenen şey çizilir.
+4. **Başlık ve altyazı** eklenir, söylenen kelime sarı yanar.
+5. **Küfür biplenir**, yazısı yıldızlanır.
+6. **Kapanış ekranı** izleyiciye bir soru sorar ve yayıncının kanalını gösterir.
+
+<div align="center">
+<img src="gorseller/kufur-bip.gif" width="640" alt="Aynı an, önce ve sonra: altyazıdaki kelime yıldızlanıyor, ses dalgasında o kelimenin yerine bip geliyor">
+</div>
+
+## Kendine göre değiştir
+
+Bütün tarz [KURALLAR.md](KURALLAR.md) içinde, düz Türkçe: süre, renk, müzik, kapanış sorusu, açıklamanın dili, etiketler, paylaşım saati. Dosyayı değiştir ya da Claude'a "bundan sonra şöyle yap" de.
+
+## Sık sorulanlar
+
+**Herkesin videosundan klip çıkarabilir miyim?**
+Yalnızca sahibinin izin verdiklerinden. İzin telifi çözer ama YouTube, Instagram ve TikTok başkasının videosunu olduğu gibi paylaşan kanalları az önerebilir; kendi yorumunu eklemek en iyisidir.
+
+**Videolarım nereye gidiyor?**
+Çizim ve düzenleme senin bilgisayarında yapılır. Konuşmanın yazısı ve bazı kareler, seçtiğin yapay zekâya (Gemini ya da Claude) gönderilir; hiç konuşma olmayan videoda Gemini videonun kendisini izler. Klip ancak paylaşımı onayladığında paylaşım için internete yüklenir.
+
+**Anahtarlarımı Claude'a vermem gerekiyor mu?**
+Hayır. Kendi bilgisayarındaki `.env` dosyasına sen yazarsın.
+
+**Mac'te çalışır mı?**
+Denenmedi. Windows 11 ve NVIDIA ekran kartıyla geliştirildi. Denersen sonucu [buraya yaz](https://github.com/bagatarhansinan/klip-sistemi/issues).
 
 ## Dosyalar
 
 | Dosya | İçinde ne var |
 |---|---|
-| `SKILL.md` | Claude'un izlediği günlük akış |
-| `KURALLAR.md` | Görünüş, metin ve paylaşım kuralları; kendine göre değiştir |
-| `KURULUM.md` | Adım adım kurulum ve bilinen sorunlar |
+| [SKILL.md](SKILL.md) | Claude'un izlediği günlük akış |
+| [KURALLAR.md](KURALLAR.md) | Görünüş, metin ve paylaşım kuralları |
+| [KURULUM.md](KURULUM.md) | Adım adım kurulum ve bilinen sorunlar |
 | `sistem.patch` | OpenShorts üzerine eklenen kod |
-| `ayarlar.env` | Örnek ayarlar, içinde anahtar yok |
-| `docker-compose.nvidia.yml` | NVIDIA kart ayarı |
-
-## Bilmen gereken
-
-Yalnızca sahibinin izin verdiği videolardan klip çıkar. İzin telifi çözer ama platformlar başkasının videosunu olduğu gibi paylaşan kanalları daha az önerebilir; kendi yorumunu eklemek en iyisidir.
+| `ayarlar.env`, `docker-compose.nvidia.yml` | Örnek ayarlar, içinde anahtar yok |
 
 ## Lisans
 
-MIT. [OpenShorts](https://github.com/mutonby/openshorts) üzerine kuruludur ve onun lisansını korur. İkonlar [Lucide](https://lucide.dev) (ISC), sesler [sfx-kit](https://github.com/wyzowl/sfx-kit) (CC0); ayrıntılar `sistem.patch` içindeki lisans dosyalarında.
+MIT. [OpenShorts](https://github.com/mutonby/openshorts) üzerine kuruludur ve onun lisansını korur. İkonlar [Lucide](https://lucide.dev) (ISC), sesler [sfx-kit](https://github.com/wyzowl/sfx-kit) (CC0).
+
+<sub>Gif'lerdeki konuşmacı çizimdir; klip görüntüleri sistemin gerçek çıktısıdır, sohbet temsilidir.</sub>
